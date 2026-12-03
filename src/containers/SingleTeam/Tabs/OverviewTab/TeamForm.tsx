@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import type { MATCHES_QUERYResult } from "sanity.types";
+import type { MATCHES_QUERY_RESULT } from "sanity.types";
 import { fadeUp } from "../../types";
 
 function pad2(n: number | null): string {
@@ -14,9 +14,9 @@ export function TeamForm({
   teamId,
   nextMatchData,
 }: {
-  matchResults: MATCHES_QUERYResult;
+  matchResults: MATCHES_QUERY_RESULT;
   teamId: string;
-  nextMatchData: MATCHES_QUERYResult;
+  nextMatchData: MATCHES_QUERY_RESULT;
 }) {
   return (
     <motion.div variants={fadeUp} className="rounded-xl p-3 text-black flex gap-3 bg-white">

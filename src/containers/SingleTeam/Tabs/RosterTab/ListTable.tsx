@@ -1,11 +1,11 @@
 import Image from "next/image";
-import type { ROSTER_ENTRIES_QUERYResult } from "sanity.types";
+import type { ROSTER_ENTRIES_QUERY_RESULT } from "sanity.types";
 import EmptyState from "@/components/EmptyState";
 import { Table } from "@/components/Table";
 import type { ColumnDef } from "@/components/Table/types";
 import { formatGender } from "@/lib/format-gender";
 
-type Entry = ROSTER_ENTRIES_QUERYResult[number];
+type Entry = ROSTER_ENTRIES_QUERY_RESULT[number];
 
 const COLUMNS: ColumnDef<Entry>[] = [
   {
@@ -107,7 +107,7 @@ const COLUMNS: ColumnDef<Entry>[] = [
   },
 ];
 
-export function ListTable({ entries }: { entries: ROSTER_ENTRIES_QUERYResult }) {
+export function ListTable({ entries }: { entries: ROSTER_ENTRIES_QUERY_RESULT }) {
   return (
     <div
       className={`bg-white border border-gray-100 rounded-2xl ${entries.length > 0 ? "p-5 shadow-sm" : "p-0"}`}

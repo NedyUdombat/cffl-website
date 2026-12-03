@@ -1,7 +1,7 @@
 import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/lib/client";
-import type { TEAMS_QUERYResult } from "../../../sanity.types";
+import type { TEAMS_QUERY_RESULT } from "../../../sanity.types";
 
 const TEAMS_QUERY = defineQuery(`*[_type == "team" && isActive == true] | order(name asc) {
   _id,
@@ -15,8 +15,8 @@ const TEAMS_QUERY = defineQuery(`*[_type == "team" && isActive == true] | order(
 }`);
 
 const useFetchTeams = () => {
-  const { data, isPending, isError, error, refetch }: UseQueryResult<TEAMS_QUERYResult, Error> =
-    useQuery<TEAMS_QUERYResult, Error>({
+  const { data, isPending, isError, error, refetch }: UseQueryResult<TEAMS_QUERY_RESULT, Error> =
+    useQuery<TEAMS_QUERY_RESULT, Error>({
       queryKey: ["teams"],
       queryFn: () => client.fetch(TEAMS_QUERY),
       refetchOnWindowFocus: false,

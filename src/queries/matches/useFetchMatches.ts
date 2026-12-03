@@ -1,7 +1,7 @@
 import { useQueries } from "@tanstack/react-query";
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/lib/client";
-import type { MATCHES_QUERYResult } from "../../../sanity.types";
+import type { MATCHES_QUERY_RESULT } from "../../../sanity.types";
 
 export interface MatchFilters {
   status?: "scheduled" | "completed" | "cancelled";
@@ -136,7 +136,7 @@ const useFetchMatches = (filters: MatchFilters = {}) => {
     queries: [
       {
         queryKey: ["matches", filters],
-        queryFn: () => client.fetch<MATCHES_QUERYResult>(DYNAMIC_MATCHES_QUERY, params),
+        queryFn: () => client.fetch<MATCHES_QUERY_RESULT>(DYNAMIC_MATCHES_QUERY, params),
         refetchOnWindowFocus: false,
         enabled,
       },

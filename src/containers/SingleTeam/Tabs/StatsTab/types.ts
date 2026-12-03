@@ -1,4 +1,4 @@
-import type { ROSTER_ENTRIES_QUERYResult } from "sanity.types";
+import type { ROSTER_ENTRIES_QUERY_RESULT } from "sanity.types";
 
 export interface PlayerStats {
   gamesPlayed: number;
@@ -20,7 +20,7 @@ export interface PlayerStats {
   safeties: number;
 }
 
-export type PlayerStatRow = ROSTER_ENTRIES_QUERYResult[number] & PlayerStats;
+export type PlayerStatRow = ROSTER_ENTRIES_QUERY_RESULT[number] & PlayerStats;
 
 export type Category = "passing" | "receiving" | "defense";
 

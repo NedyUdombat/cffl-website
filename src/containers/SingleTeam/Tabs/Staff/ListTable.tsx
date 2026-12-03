@@ -1,12 +1,12 @@
 import Image from "next/image";
-import type { STAFFS_QUERYResult } from "sanity.types";
+import type { STAFFS_QUERY_RESULT } from "sanity.types";
 import EmptyState from "@/components/EmptyState";
 import { Table } from "@/components/Table";
 import type { ColumnDef } from "@/components/Table/types";
 import { formatGender } from "@/lib/format-gender";
 import { STAFF_ROLES } from "@/styles/tokens";
 
-type Entry = STAFFS_QUERYResult[number];
+type Entry = STAFFS_QUERY_RESULT[number];
 
 const COLUMNS: ColumnDef<Entry>[] = [
   {
@@ -76,7 +76,7 @@ const COLUMNS: ColumnDef<Entry>[] = [
   },
 ];
 
-export function ListTable({ entries }: { entries: STAFFS_QUERYResult }) {
+export function ListTable({ entries }: { entries: STAFFS_QUERY_RESULT }) {
   return (
     <div
       className={`bg-white border border-gray-100 rounded-2xl ${entries.length > 0 ? "p-5 shadow-sm" : "p-0"}`}

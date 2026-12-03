@@ -1,7 +1,7 @@
 import { format } from "date-fns";
-import type { MATCHES_QUERYResult } from "sanity.types";
+import type { MATCHES_QUERY_RESULT } from "sanity.types";
 
-const useCalendarTab = ({ matches }: { matches: MATCHES_QUERYResult }) => {
+const useCalendarTab = ({ matches }: { matches: MATCHES_QUERY_RESULT }) => {
   const groupedMatches = matches.reduce(
     (acc, match) => {
       const date = new Date(match.date);

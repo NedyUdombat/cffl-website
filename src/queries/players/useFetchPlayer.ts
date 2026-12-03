@@ -2,7 +2,7 @@
 
 import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { defineQuery } from "next-sanity";
-import type { PLAYER_QUERYResult } from "sanity.types";
+import type { PLAYER_QUERY_RESULT } from "sanity.types";
 import { client } from "@/sanity/lib/client";
 
 const PLAYER_QUERY = defineQuery(`*[_type == "player" && _id == $id][0] {
@@ -24,8 +24,8 @@ interface FetchPlayerParams {
 }
 
 const useFetchPlayer = ({ playerId, enabled = true }: FetchPlayerParams) => {
-  const { data, isPending, isError, error }: UseQueryResult<PLAYER_QUERYResult, Error> = useQuery<
-    PLAYER_QUERYResult,
+  const { data, isPending, isError, error }: UseQueryResult<PLAYER_QUERY_RESULT, Error> = useQuery<
+    PLAYER_QUERY_RESULT,
     Error
   >({
     queryKey: ["player", playerId],

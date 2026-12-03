@@ -1,8 +1,8 @@
 import Image from "next/image";
-import type { MATCHES_QUERYResult } from "sanity.types";
+import type { MATCHES_QUERY_RESULT } from "sanity.types";
 
 interface MatchReplayCardProps {
-  match: MATCHES_QUERYResult[0];
+  match: MATCHES_QUERY_RESULT[0];
   className?: string;
   showDetails?: boolean;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { MATCHES_QUERYResult } from "sanity.types";
+import type { MATCHES_QUERY_RESULT } from "sanity.types";
 import { useCompetition } from "@/contexts/CompetitionContext";
 import type { OverviewStats } from "../../types";
 import { staggerGrid } from "../../types";
@@ -13,11 +13,11 @@ import { TopHighlights } from "./TopHighlights";
 
 interface OverviewTabProps {
   overviewStats: OverviewStats;
-  nextMatchData: MATCHES_QUERYResult;
-  matchResults: MATCHES_QUERYResult;
+  nextMatchData: MATCHES_QUERY_RESULT;
+  matchResults: MATCHES_QUERY_RESULT;
   teamId: string;
   teamSlug: string;
-  fullMatchResults: MATCHES_QUERYResult;
+  fullMatchResults: MATCHES_QUERY_RESULT;
 }
 
 const OverviewTab = ({

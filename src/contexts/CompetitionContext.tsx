@@ -2,9 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import useFetchCompetitions from "@/queries/competitions/useFetchCompetitions";
-import type { COMPETITIONS_QUERYResult } from "../../sanity.types";
+import type { COMPETITIONS_QUERY_RESULT } from "../../sanity.types";
 
-export type CompetitionItem = COMPETITIONS_QUERYResult[number];
+export type CompetitionItem = COMPETITIONS_QUERY_RESULT[number];
 
 type CompetitionContextType = {
   selectedCompetition: CompetitionItem | undefined;
