@@ -518,6 +518,44 @@ export type Category = {
   description?: string;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType?: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -643,6 +681,8 @@ export type AllSanitySchemaTypes =
   | BlockContent
   | Author
   | Category
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -965,7 +1005,7 @@ export type TEAM_QUERY_RESULT = {
   email: string | null;
   phone: string | null;
   url: string | null;
-  isActive: boolean | null;
+  isActive: true;
   logo: string | null;
   bannerImage: string | null;
   players: null;
@@ -992,8 +1032,7 @@ export type TEAMS_QUERY_RESULT = Array<{
 }>;
 
 // Query TypeMap
-import "@sanity/client";
-declare module "@sanity/client" {
+declare global {
   interface SanityQueries {
     '\n      *[_type == "news" && slug.current == $slug][0]{\n        _id,\n        title,\n        subtitle,\n        publishedAt,\n        content,\n        "slug": slug.current,\n        "mainImage" : mainImage.asset->url\n      }\n    ': ARTICLE_QUERY_RESULT;
     '\n      *[_type == "news" && slug.current != $slug][0...4]{\n        _id,\n        title,\n        slug,\n        publishedAt,\n        category,\n        "slug": slug.current,\n        "mainImage" : mainImage.asset->url\n      }\n    ': RELATED_QUERY_RESULT;
@@ -1011,4 +1050,8 @@ declare module "@sanity/client" {
     '*[_type == "team" && isActive == true && slug.current == $slug][0] {\n  _id,\n  name,\n  slug,\n  abbreviation,\n  yearFounded,\n  foundedYear,\n  primaryColor,\n  secondaryColor,\n  country,\n  state,\n  headCoach,\n  asstHeadCoach,\n  email,\n  phone,\n  url,\n  isActive,\n  "logo": logo.asset->url,\n  "bannerImage": bannerImage.asset->url,\n  players[] {\n    firstName,\n    lastName,\n    email,\n    jerseyName,\n    jerseyNumber,\n    gender,\n    instagram,\n    positions,\n    isCaptain,\n    "photo": photo.asset->url,\n  },\n  socialLinks {\n    instagram,\n    youtube,\n    tiktok,\n    twitter,\n  },\n}': TEAM_QUERY_RESULT;
     '*[_type == "team" && isActive == true] | order(name asc) {\n  _id,\n  name,\n  slug,\n  abbreviation,\n  primaryColor,\n  secondaryColor,\n  country,\n  "logo": logo.asset->url\n}': TEAMS_QUERY_RESULT;
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }

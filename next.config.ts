@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  turbopack: {},
   webpack(config) {
     // Find Next.js's existing SVG rule and exclude our SVGs from it
     const fileLoaderRule = config.module.rules.find(
