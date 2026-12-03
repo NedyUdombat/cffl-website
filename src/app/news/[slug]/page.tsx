@@ -4,7 +4,7 @@ import { ArrowRight, Calendar, CalendarDays, Camera } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { defineQuery } from "next-sanity";
-import type { RELATED_QUERYResult } from "sanity.types";
+import type { RELATED_QUERY_RESULT } from "sanity.types";
 import Navbar from "@/components/Navbar";
 import ShareBar from "@/components/share-bar";
 import Footer from "@/containers/Footer/Footer";
@@ -200,7 +200,7 @@ export default async function NewsDetailPage({ params }: Props) {
                 </div>
 
                 <div className="flex flex-col gap-4">
-                  {related?.map((item: RELATED_QUERYResult[number]) => (
+                  {related?.map((item: RELATED_QUERY_RESULT[number]) => (
                     <Link
                       key={item._id}
                       href={`/news/${item.slug}`}

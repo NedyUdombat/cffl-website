@@ -12,7 +12,16 @@
  * ---------------------------------------------------------------------------------
  */
 
+export declare const internalGroqTypeReferenceTo: unique symbol;
+
 // Source: schema.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
 export type Media = {
   _id: string;
   _type: "media";
@@ -21,12 +30,7 @@ export type Media = {
   _rev: string;
   title?: string;
   image?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -51,24 +55,28 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
+export type MatchReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "match";
+};
+
+export type RosterEntryReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "rosterEntry";
+};
+
 export type PlayerMatchStats = {
   _id: string;
   _type: "playerMatchStats";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  match?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "match";
-  };
-  rosterEntry?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "rosterEntry";
-  };
+  match?: MatchReference;
+  rosterEntry?: RosterEntryReference;
   passTds?: number;
   interceptionTouchdowns?: number;
   extraPoints1pt?: number;
@@ -87,6 +95,13 @@ export type PlayerMatchStats = {
   passBreakups?: number;
 };
 
+export type TeamReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "team";
+};
+
 export type Staff = {
   _id: string;
   _type: "staff";
@@ -103,20 +118,10 @@ export type Staff = {
     | "defensiveCoordinator"
     | "teamManager"
     | "teamOwner";
-  team?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "team";
-  };
+  team?: TeamReference;
   gender?: "male" | "female";
   photo?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -130,30 +135,29 @@ export type Staff = {
   };
 };
 
+export type PlayerReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "player";
+};
+
+export type CompetitionReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "competition";
+};
+
 export type RosterEntry = {
   _id: string;
   _type: "rosterEntry";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  player?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "player";
-  };
-  team?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "team";
-  };
-  competition?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "competition";
-  };
+  player?: PlayerReference;
+  team?: TeamReference;
+  competition?: CompetitionReference;
   isCaptain?: boolean;
   jerseyName?: string;
   jerseyNumber?: number;
@@ -173,12 +177,7 @@ export type Player = {
   jerseyNumber?: number;
   gender?: "male" | "female";
   photo?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -204,28 +203,13 @@ export type Match = {
   date?: string;
   time?: string;
   location?: string;
-  homeTeam?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "team";
-  };
-  awayTeam?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "team";
-  };
+  homeTeam?: TeamReference;
+  awayTeam?: TeamReference;
   homeScore?: number;
   awayScore?: number;
   status?: "scheduled" | "completed" | "cancelled";
   url?: string;
-  competition?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "competition";
-  };
+  competition?: CompetitionReference;
 };
 
 export type Team = {
@@ -239,24 +223,14 @@ export type Team = {
   abbreviation?: string;
   yearFounded?: string;
   logo?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     _type: "image";
   };
   bannerImage?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -301,12 +275,7 @@ export type Competition = {
   endDate?: string;
   status?: "upcoming" | "active" | "completed";
   logo?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -322,12 +291,7 @@ export type GameResult = {
   _rev: string;
   date?: string;
   gameImage?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -340,12 +304,7 @@ export type GameResult = {
     total?: number;
     isWinner?: boolean;
     logo?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
+      asset?: SanityImageAssetReference;
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
@@ -364,12 +323,7 @@ export type Replay = {
   team1?: {
     name?: string;
     logo?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
+      asset?: SanityImageAssetReference;
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
@@ -380,12 +334,7 @@ export type Replay = {
   team2?: {
     name?: string;
     logo?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
+      asset?: SanityImageAssetReference;
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
@@ -404,12 +353,7 @@ export type Upcoming = {
   title?: string;
   games?: Array<{
     logo?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
+      asset?: SanityImageAssetReference;
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
@@ -430,12 +374,7 @@ export type News = {
   title?: string;
   slug?: Slug;
   mainImage?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -463,6 +402,20 @@ export type News = {
   }>;
 };
 
+export type AuthorReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "author";
+};
+
+export type CategoryReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "category";
+};
+
 export type Post = {
   _id: string;
   _type: "post";
@@ -471,32 +424,20 @@ export type Post = {
   _rev: string;
   title?: string;
   slug?: Slug;
-  author?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "author";
-  };
+  author?: AuthorReference;
   mainImage?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
   };
-  categories?: Array<{
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    _key: string;
-    [internalGroqTypeReferenceTo]?: "category";
-  }>;
+  categories?: Array<
+    {
+      _key: string;
+    } & CategoryReference
+  >;
   publishedAt?: string;
   body?: BlockContent;
 };
@@ -521,12 +462,7 @@ export type BlockContent = Array<
       _key: string;
     }
   | {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
+      asset?: SanityImageAssetReference;
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
@@ -545,12 +481,7 @@ export type Author = {
   name?: string;
   slug?: Slug;
   image?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
+    asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -620,6 +551,7 @@ export type SanityImageMetadata = {
   palette?: SanityImagePalette;
   lqip?: string;
   blurHash?: string;
+  thumbHash?: string;
   hasAlpha?: boolean;
   isOpaque?: boolean;
 };
@@ -684,11 +616,17 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | SanityImageAssetReference
   | Media
   | SanityImageCrop
   | SanityImageHotspot
+  | MatchReference
+  | RosterEntryReference
   | PlayerMatchStats
+  | TeamReference
   | Staff
+  | PlayerReference
+  | CompetitionReference
   | RosterEntry
   | Player
   | Match
@@ -699,6 +637,8 @@ export type AllSanitySchemaTypes =
   | Replay
   | Upcoming
   | News
+  | AuthorReference
+  | CategoryReference
   | Post
   | BlockContent
   | Author
@@ -711,11 +651,11 @@ export type AllSanitySchemaTypes =
   | SanityAssetSourceData
   | SanityImageAsset
   | Geopoint;
-export declare const internalGroqTypeReferenceTo: unique symbol;
-// Source: ./src/app/news/[slug]/page.tsx
+
+// Source: src/app/news/[slug]/page.tsx
 // Variable: ARTICLE_QUERY
 // Query: *[_type == "news" && slug.current == $slug][0]{        _id,        title,        subtitle,        publishedAt,        content,        "slug": slug.current,        "mainImage" : mainImage.asset->url      }
-export type ARTICLE_QUERYResult = {
+export type ARTICLE_QUERY_RESULT = {
   _id: string;
   title: string | null;
   subtitle: null;
@@ -741,9 +681,11 @@ export type ARTICLE_QUERYResult = {
   slug: string | null;
   mainImage: string | null;
 } | null;
+
+// Source: src/app/news/[slug]/page.tsx
 // Variable: RELATED_QUERY
 // Query: *[_type == "news" && slug.current != $slug][0...4]{        _id,        title,        slug,        publishedAt,        category,        "slug": slug.current,        "mainImage" : mainImage.asset->url      }
-export type RELATED_QUERYResult = Array<{
+export type RELATED_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   slug: string | null;
@@ -752,10 +694,10 @@ export type RELATED_QUERYResult = Array<{
   mainImage: string | null;
 }>;
 
-// Source: ./src/queries/competitions/useFetchCompetitions.ts
+// Source: src/queries/competitions/useFetchCompetitions.ts
 // Variable: COMPETITIONS_QUERY
 // Query: *[_type == "competition"] | order(startDate desc) {  _id,  name,  slug,  season,  type,  format,  gender,  startDate,  endDate,  status,  "logo": logo.asset->url,  isDefault}
-export type COMPETITIONS_QUERYResult = Array<{
+export type COMPETITIONS_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
   slug: Slug | null;
@@ -770,10 +712,10 @@ export type COMPETITIONS_QUERYResult = Array<{
   isDefault: boolean | null;
 }>;
 
-// Source: ./src/queries/competitions/useFetchSingleCompetition.ts
+// Source: src/queries/competitions/useFetchSingleCompetition.ts
 // Variable: COMPETITION_QUERY
 // Query: *[_type == "competition" && slug.current == $slug][0] {  _id,  name,  slug,  season,  type,  format,  gender,  startDate,  endDate,  status,  "logo": logo.asset->url,  isDefault}
-export type COMPETITION_QUERYResult = {
+export type COMPETITION_QUERY_RESULT = {
   _id: string;
   name: string | null;
   slug: Slug | null;
@@ -788,10 +730,10 @@ export type COMPETITION_QUERYResult = {
   isDefault: boolean | null;
 } | null;
 
-// Source: ./src/queries/matches/useFetchMatches.ts
+// Source: src/queries/matches/useFetchMatches.ts
 // Variable: MATCHES_QUERY
 // Query: *[_type == "match"  && ($status == null || status == $status)  && ($competitionId == null || competition._ref == $competitionId)  && ($competitionSlug == null || competition->slug.current == $competitionSlug)  && ($team == null || homeTeam._ref == $team || awayTeam._ref == $team)  && ($teamSlug == null || homeTeam->slug.current == $teamSlug || awayTeam->slug.current == $teamSlug)  && ($homeTeam == null || homeTeam._ref == $homeTeam)  && ($homeTeamSlug == null || homeTeam->slug.current == $homeTeamSlug)  && ($awayTeam == null || awayTeam._ref == $awayTeam)  && ($awayTeamSlug == null || awayTeam->slug.current == $awayTeamSlug)  && ($date == null || date == $date)  && ($matchDay == null || matchDay == $matchDay)  && ($hasUrl == null || ($hasUrl == true && defined(url) && url != ""))] | order(date asc) [$offset...$limit] {  _id,  matchDay,  matchNumber,  date,  time,  location,  homeScore,  awayScore,  status,  url,  "homeTeam": homeTeam-> {    _id,    name,    abbreviation,    primaryColor,    secondaryColor,    "logo": logo.asset->url,    "slug": slug.current,  },  "awayTeam": awayTeam-> {    _id,    name,    abbreviation,    primaryColor,    secondaryColor,    "logo": logo.asset->url,    "slug": slug.current,  },  competition,}
-export type MATCHES_QUERYResult = Array<{
+export type MATCHES_QUERY_RESULT = Array<{
   _id: string;
   matchDay: number | null;
   matchNumber: number | null;
@@ -820,21 +762,18 @@ export type MATCHES_QUERYResult = Array<{
     logo: string | null;
     slug: string | null;
   } | null;
-  competition: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "competition";
-  } | null;
+  competition: CompetitionReference | null;
 }>;
+
+// Source: src/queries/matches/useFetchMatches.ts
 // Variable: MATCHES_COUNT_QUERY
 // Query: count(*[_type == "match"  && ($status == null || status == $status)  && ($competitionId == null || competition._ref == $competitionId)  && ($competitionSlug == null || competition->slug.current == $competitionSlug)  && ($team == null || homeTeam._ref == $team || awayTeam._ref == $team)  && ($teamSlug == null || homeTeam->slug.current == $teamSlug || awayTeam->slug.current == $teamSlug)  && ($homeTeam == null || homeTeam._ref == $homeTeam)  && ($homeTeamSlug == null || homeTeam->slug.current == $homeTeamSlug)  && ($awayTeam == null || awayTeam._ref == $awayTeam)  && ($awayTeamSlug == null || awayTeam->slug.current == $awayTeamSlug)  && ($date == null || date == $date)  && ($matchDay == null || matchDay == $matchDay)  && ($hasUrl == null || ($hasUrl == true && defined(url) && url != ""))])
-export type MATCHES_COUNT_QUERYResult = number;
+export type MATCHES_COUNT_QUERY_RESULT = number;
 
-// Source: ./src/queries/matches/useFetchSingleMatch.ts
+// Source: src/queries/matches/useFetchSingleMatch.ts
 // Variable: MATCH_QUERY
 // Query: *[_type == "match" && _id == $id][0] {  _id,  matchDay,  matchNumber,  date,  time,  location,  homeScore,  awayScore,  status,  "homeTeam": homeTeam-> {    _id,    name,    abbreviation,    "logo": logo.asset->url,  },  "awayTeam": awayTeam-> {    _id,    name,    abbreviation,    "logo": logo.asset->url,  },  "competition": competition-> {    _id,    name,    "logo": logo.asset->url,  },}
-export type MATCH_QUERYResult = {
+export type MATCH_QUERY_RESULT = {
   _id: string;
   matchDay: number | null;
   matchNumber: number | null;
@@ -863,10 +802,10 @@ export type MATCH_QUERYResult = {
   } | null;
 } | null;
 
-// Source: ./src/queries/media/useFetchFansMedia.ts
+// Source: src/queries/media/useFetchFansMedia.ts
 // Variable: MEDIA_QUERY
 // Query: *[_type == "media"] | order(_id desc) {  "_id": _id,  "id": _id,  "src": image.asset->url,  "categories": categories,  "title": title}
-export type MEDIA_QUERYResult = Array<{
+export type MEDIA_QUERY_RESULT = Array<{
   _id: string;
   id: string;
   src: string | null;
@@ -874,38 +813,10 @@ export type MEDIA_QUERYResult = Array<{
   title: string | null;
 }>;
 
-// Source: ./src/queries/news/useFetchNews.ts
+// Source: src/queries/news/useFetchNews.ts
 // Variable: ALL_NEWS_QUERY
 // Query: *[_type == "news"] | order(publishedAt desc) {    _id,    title,    "slug": slug.current,    publishedAt,    content,    excerpt,    "mainImage" : mainImage.asset->url  }
-export type ALL_NEWS_QUERYResult = Array<{
-  _id: string;
-  title: string | null;
-  slug: string | null;
-  publishedAt: string | null;
-  content: Array<{
-    children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
-    listItem?: "bullet" | "number";
-    markDefs?: Array<{
-      href?: string;
-      _type: "link";
-      _key: string;
-    }>;
-    level?: number;
-    _type: "block";
-    _key: string;
-  }> | null;
-  excerpt: string | null;
-  mainImage: string | null;
-}>;
-// Variable: LIMITED_NEWS_QUERY
-// Query: *[_type == "news"] | order(publishedAt desc)[0...$limit] {    _id,    title,    "slug": slug.current,    publishedAt,    content,    excerpt,    "mainImage" : mainImage.asset->url  }
-export type LIMITED_NEWS_QUERYResult = Array<{
+export type ALL_NEWS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   slug: string | null;
@@ -932,10 +843,40 @@ export type LIMITED_NEWS_QUERYResult = Array<{
   mainImage: string | null;
 }>;
 
-// Source: ./src/queries/players/useFetchPlayer.ts
+// Source: src/queries/news/useFetchNews.ts
+// Variable: LIMITED_NEWS_QUERY
+// Query: *[_type == "news"] | order(publishedAt desc)[0...$limit] {    _id,    title,    "slug": slug.current,    publishedAt,    content,    excerpt,    "mainImage" : mainImage.asset->url  }
+export type LIMITED_NEWS_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  publishedAt: string | null;
+  content: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  excerpt: string | null;
+  mainImage: string | null;
+}>;
+
+// Source: src/queries/players/useFetchPlayer.ts
 // Variable: PLAYER_QUERY
 // Query: *[_type == "player" && _id == $id][0] {  _id,  firstName,  lastName,  email,  jerseyName,  jerseyNumber,  gender,  "photo": photo.asset->url,  positions,  socialLinks,}
-export type PLAYER_QUERYResult = {
+export type PLAYER_QUERY_RESULT = {
   _id: string;
   firstName: string | null;
   lastName: string | null;
@@ -953,10 +894,10 @@ export type PLAYER_QUERYResult = {
   } | null;
 } | null;
 
-// Source: ./src/queries/players/useFetchRosterEntries.ts
+// Source: src/queries/players/useFetchRosterEntries.ts
 // Variable: ROSTER_ENTRIES_QUERY
 // Query: *[_type == "rosterEntry"  && team._ref == $team  && ($competition == null || competition._ref == $competition)] | order(jerseyNumber asc) {  _id,  isCaptain,  jerseyName,  jerseyNumber,  positions,  "player": player-> {    _id,    firstName,    lastName,    gender,    email,    "photo": photo.asset->url,  }}
-export type ROSTER_ENTRIES_QUERYResult = Array<{
+export type ROSTER_ENTRIES_QUERY_RESULT = Array<{
   _id: string;
   isCaptain: boolean | null;
   jerseyName: string | null;
@@ -972,10 +913,10 @@ export type ROSTER_ENTRIES_QUERYResult = Array<{
   } | null;
 }>;
 
-// Source: ./src/queries/staffs/useFetchStaffs.ts
+// Source: src/queries/staffs/useFetchStaffs.ts
 // Variable: STAFFS_QUERY
 // Query: *[_type == "staff"  && team._ref == $team] | order(firstName asc) {  _id,  firstName,  lastName,  email,  role,  gender,  "photo": photo.asset->url,  socialLinks,  "team": team-> {    _id,    name,    slug,    abbreviation,    "logo": logo.asset->url,  }}
-export type STAFFS_QUERYResult = Array<{
+export type STAFFS_QUERY_RESULT = Array<{
   _id: string;
   firstName: string | null;
   lastName: string | null;
@@ -1005,10 +946,10 @@ export type STAFFS_QUERYResult = Array<{
   } | null;
 }>;
 
-// Source: ./src/queries/teams/useFetchSingleTeam.ts
+// Source: src/queries/teams/useFetchSingleTeam.ts
 // Variable: TEAM_QUERY
 // Query: *[_type == "team" && isActive == true && slug.current == $slug][0] {  _id,  name,  slug,  abbreviation,  yearFounded,  foundedYear,  primaryColor,  secondaryColor,  country,  state,  headCoach,  asstHeadCoach,  email,  phone,  url,  isActive,  "logo": logo.asset->url,  "bannerImage": bannerImage.asset->url,  players[] {    firstName,    lastName,    email,    jerseyName,    jerseyNumber,    gender,    instagram,    positions,    isCaptain,    "photo": photo.asset->url,  },  socialLinks {    instagram,    youtube,    tiktok,    twitter,  },}
-export type TEAM_QUERYResult = {
+export type TEAM_QUERY_RESULT = {
   _id: string;
   name: string | null;
   slug: Slug | null;
@@ -1036,10 +977,10 @@ export type TEAM_QUERYResult = {
   } | null;
 } | null;
 
-// Source: ./src/queries/teams/useFetchTeams.ts
+// Source: src/queries/teams/useFetchTeams.ts
 // Variable: TEAMS_QUERY
 // Query: *[_type == "team" && isActive == true] | order(name asc) {  _id,  name,  slug,  abbreviation,  primaryColor,  secondaryColor,  country,  "logo": logo.asset->url}
-export type TEAMS_QUERYResult = Array<{
+export type TEAMS_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
   slug: Slug | null;
@@ -1054,20 +995,20 @@ export type TEAMS_QUERYResult = Array<{
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '\n      *[_type == "news" && slug.current == $slug][0]{\n        _id,\n        title,\n        subtitle,\n        publishedAt,\n        content,\n        "slug": slug.current,\n        "mainImage" : mainImage.asset->url\n      }\n    ': ARTICLE_QUERYResult;
-    '\n      *[_type == "news" && slug.current != $slug][0...4]{\n        _id,\n        title,\n        slug,\n        publishedAt,\n        category,\n        "slug": slug.current,\n        "mainImage" : mainImage.asset->url\n      }\n    ': RELATED_QUERYResult;
-    '*[_type == "competition"] | order(startDate desc) {\n  _id,\n  name,\n  slug,\n  season,\n  type,\n  format,\n  gender,\n  startDate,\n  endDate,\n  status,\n  "logo": logo.asset->url,\n  isDefault\n}': COMPETITIONS_QUERYResult;
-    '*[_type == "competition" && slug.current == $slug][0] {\n  _id,\n  name,\n  slug,\n  season,\n  type,\n  format,\n  gender,\n  startDate,\n  endDate,\n  status,\n  "logo": logo.asset->url,\n  isDefault\n}': COMPETITION_QUERYResult;
-    '*[_type == "match"\n  && ($status == null || status == $status)\n  && ($competitionId == null || competition._ref == $competitionId)\n  && ($competitionSlug == null || competition->slug.current == $competitionSlug)\n  && ($team == null || homeTeam._ref == $team || awayTeam._ref == $team)\n  && ($teamSlug == null || homeTeam->slug.current == $teamSlug || awayTeam->slug.current == $teamSlug)\n  && ($homeTeam == null || homeTeam._ref == $homeTeam)\n  && ($homeTeamSlug == null || homeTeam->slug.current == $homeTeamSlug)\n  && ($awayTeam == null || awayTeam._ref == $awayTeam)\n  && ($awayTeamSlug == null || awayTeam->slug.current == $awayTeamSlug)\n  && ($date == null || date == $date)\n  && ($matchDay == null || matchDay == $matchDay)\n  && ($hasUrl == null || ($hasUrl == true && defined(url) && url != ""))\n] | order(date asc) [$offset...$limit] {\n  _id,\n  matchDay,\n  matchNumber,\n  date,\n  time,\n  location,\n  homeScore,\n  awayScore,\n  status,\n  url,\n  "homeTeam": homeTeam-> {\n    _id,\n    name,\n    abbreviation,\n    primaryColor,\n    secondaryColor,\n    "logo": logo.asset->url,\n    "slug": slug.current,\n  },\n  "awayTeam": awayTeam-> {\n    _id,\n    name,\n    abbreviation,\n    primaryColor,\n    secondaryColor,\n    "logo": logo.asset->url,\n    "slug": slug.current,\n  },\n  competition,\n}': MATCHES_QUERYResult;
-    'count(*[_type == "match"\n  && ($status == null || status == $status)\n  && ($competitionId == null || competition._ref == $competitionId)\n  && ($competitionSlug == null || competition->slug.current == $competitionSlug)\n  && ($team == null || homeTeam._ref == $team || awayTeam._ref == $team)\n  && ($teamSlug == null || homeTeam->slug.current == $teamSlug || awayTeam->slug.current == $teamSlug)\n  && ($homeTeam == null || homeTeam._ref == $homeTeam)\n  && ($homeTeamSlug == null || homeTeam->slug.current == $homeTeamSlug)\n  && ($awayTeam == null || awayTeam._ref == $awayTeam)\n  && ($awayTeamSlug == null || awayTeam->slug.current == $awayTeamSlug)\n  && ($date == null || date == $date)\n  && ($matchDay == null || matchDay == $matchDay)\n  && ($hasUrl == null || ($hasUrl == true && defined(url) && url != ""))\n])': MATCHES_COUNT_QUERYResult;
-    '*[_type == "match" && _id == $id][0] {\n  _id,\n  matchDay,\n  matchNumber,\n  date,\n  time,\n  location,\n  homeScore,\n  awayScore,\n  status,\n  "homeTeam": homeTeam-> {\n    _id,\n    name,\n    abbreviation,\n    "logo": logo.asset->url,\n  },\n  "awayTeam": awayTeam-> {\n    _id,\n    name,\n    abbreviation,\n    "logo": logo.asset->url,\n  },\n  "competition": competition-> {\n    _id,\n    name,\n    "logo": logo.asset->url,\n  },\n}': MATCH_QUERYResult;
-    '*[_type == "media"] | order(_id desc) {\n  "_id": _id,\n  "id": _id,\n  "src": image.asset->url,\n  "categories": categories,\n  "title": title\n}': MEDIA_QUERYResult;
-    '\n  *[_type == "news"] | order(publishedAt desc) {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    content,\n    excerpt,\n    "mainImage" : mainImage.asset->url\n  }\n': ALL_NEWS_QUERYResult;
-    '\n  *[_type == "news"] | order(publishedAt desc)[0...$limit] {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    content,\n    excerpt,\n    "mainImage" : mainImage.asset->url\n  }\n': LIMITED_NEWS_QUERYResult;
-    '*[_type == "player" && _id == $id][0] {\n  _id,\n  firstName,\n  lastName,\n  email,\n  jerseyName,\n  jerseyNumber,\n  gender,\n  "photo": photo.asset->url,\n  positions,\n  socialLinks,\n}': PLAYER_QUERYResult;
-    '*[_type == "rosterEntry"\n  && team._ref == $team\n  && ($competition == null || competition._ref == $competition)\n] | order(jerseyNumber asc) {\n  _id,\n  isCaptain,\n  jerseyName,\n  jerseyNumber,\n  positions,\n  "player": player-> {\n    _id,\n    firstName,\n    lastName,\n    gender,\n    email,\n    "photo": photo.asset->url,\n  }\n}': ROSTER_ENTRIES_QUERYResult;
-    '*[_type == "staff"\n  && team._ref == $team\n] | order(firstName asc) {\n  _id,\n  firstName,\n  lastName,\n  email,\n  role,\n  gender,\n  "photo": photo.asset->url,\n  socialLinks,\n  "team": team-> {\n    _id,\n    name,\n    slug,\n    abbreviation,\n    "logo": logo.asset->url,\n  }\n}': STAFFS_QUERYResult;
-    '*[_type == "team" && isActive == true && slug.current == $slug][0] {\n  _id,\n  name,\n  slug,\n  abbreviation,\n  yearFounded,\n  foundedYear,\n  primaryColor,\n  secondaryColor,\n  country,\n  state,\n  headCoach,\n  asstHeadCoach,\n  email,\n  phone,\n  url,\n  isActive,\n  "logo": logo.asset->url,\n  "bannerImage": bannerImage.asset->url,\n  players[] {\n    firstName,\n    lastName,\n    email,\n    jerseyName,\n    jerseyNumber,\n    gender,\n    instagram,\n    positions,\n    isCaptain,\n    "photo": photo.asset->url,\n  },\n  socialLinks {\n    instagram,\n    youtube,\n    tiktok,\n    twitter,\n  },\n}': TEAM_QUERYResult;
-    '*[_type == "team" && isActive == true] | order(name asc) {\n  _id,\n  name,\n  slug,\n  abbreviation,\n  primaryColor,\n  secondaryColor,\n  country,\n  "logo": logo.asset->url\n}': TEAMS_QUERYResult;
+    '\n      *[_type == "news" && slug.current == $slug][0]{\n        _id,\n        title,\n        subtitle,\n        publishedAt,\n        content,\n        "slug": slug.current,\n        "mainImage" : mainImage.asset->url\n      }\n    ': ARTICLE_QUERY_RESULT;
+    '\n      *[_type == "news" && slug.current != $slug][0...4]{\n        _id,\n        title,\n        slug,\n        publishedAt,\n        category,\n        "slug": slug.current,\n        "mainImage" : mainImage.asset->url\n      }\n    ': RELATED_QUERY_RESULT;
+    '*[_type == "competition"] | order(startDate desc) {\n  _id,\n  name,\n  slug,\n  season,\n  type,\n  format,\n  gender,\n  startDate,\n  endDate,\n  status,\n  "logo": logo.asset->url,\n  isDefault\n}': COMPETITIONS_QUERY_RESULT;
+    '*[_type == "competition" && slug.current == $slug][0] {\n  _id,\n  name,\n  slug,\n  season,\n  type,\n  format,\n  gender,\n  startDate,\n  endDate,\n  status,\n  "logo": logo.asset->url,\n  isDefault\n}': COMPETITION_QUERY_RESULT;
+    '*[_type == "match"\n  && ($status == null || status == $status)\n  && ($competitionId == null || competition._ref == $competitionId)\n  && ($competitionSlug == null || competition->slug.current == $competitionSlug)\n  && ($team == null || homeTeam._ref == $team || awayTeam._ref == $team)\n  && ($teamSlug == null || homeTeam->slug.current == $teamSlug || awayTeam->slug.current == $teamSlug)\n  && ($homeTeam == null || homeTeam._ref == $homeTeam)\n  && ($homeTeamSlug == null || homeTeam->slug.current == $homeTeamSlug)\n  && ($awayTeam == null || awayTeam._ref == $awayTeam)\n  && ($awayTeamSlug == null || awayTeam->slug.current == $awayTeamSlug)\n  && ($date == null || date == $date)\n  && ($matchDay == null || matchDay == $matchDay)\n  && ($hasUrl == null || ($hasUrl == true && defined(url) && url != ""))\n] | order(date asc) [$offset...$limit] {\n  _id,\n  matchDay,\n  matchNumber,\n  date,\n  time,\n  location,\n  homeScore,\n  awayScore,\n  status,\n  url,\n  "homeTeam": homeTeam-> {\n    _id,\n    name,\n    abbreviation,\n    primaryColor,\n    secondaryColor,\n    "logo": logo.asset->url,\n    "slug": slug.current,\n  },\n  "awayTeam": awayTeam-> {\n    _id,\n    name,\n    abbreviation,\n    primaryColor,\n    secondaryColor,\n    "logo": logo.asset->url,\n    "slug": slug.current,\n  },\n  competition,\n}': MATCHES_QUERY_RESULT;
+    'count(*[_type == "match"\n  && ($status == null || status == $status)\n  && ($competitionId == null || competition._ref == $competitionId)\n  && ($competitionSlug == null || competition->slug.current == $competitionSlug)\n  && ($team == null || homeTeam._ref == $team || awayTeam._ref == $team)\n  && ($teamSlug == null || homeTeam->slug.current == $teamSlug || awayTeam->slug.current == $teamSlug)\n  && ($homeTeam == null || homeTeam._ref == $homeTeam)\n  && ($homeTeamSlug == null || homeTeam->slug.current == $homeTeamSlug)\n  && ($awayTeam == null || awayTeam._ref == $awayTeam)\n  && ($awayTeamSlug == null || awayTeam->slug.current == $awayTeamSlug)\n  && ($date == null || date == $date)\n  && ($matchDay == null || matchDay == $matchDay)\n  && ($hasUrl == null || ($hasUrl == true && defined(url) && url != ""))\n])': MATCHES_COUNT_QUERY_RESULT;
+    '*[_type == "match" && _id == $id][0] {\n  _id,\n  matchDay,\n  matchNumber,\n  date,\n  time,\n  location,\n  homeScore,\n  awayScore,\n  status,\n  "homeTeam": homeTeam-> {\n    _id,\n    name,\n    abbreviation,\n    "logo": logo.asset->url,\n  },\n  "awayTeam": awayTeam-> {\n    _id,\n    name,\n    abbreviation,\n    "logo": logo.asset->url,\n  },\n  "competition": competition-> {\n    _id,\n    name,\n    "logo": logo.asset->url,\n  },\n}': MATCH_QUERY_RESULT;
+    '*[_type == "media"] | order(_id desc) {\n  "_id": _id,\n  "id": _id,\n  "src": image.asset->url,\n  "categories": categories,\n  "title": title\n}': MEDIA_QUERY_RESULT;
+    '\n  *[_type == "news"] | order(publishedAt desc) {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    content,\n    excerpt,\n    "mainImage" : mainImage.asset->url\n  }\n': ALL_NEWS_QUERY_RESULT;
+    '\n  *[_type == "news"] | order(publishedAt desc)[0...$limit] {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    content,\n    excerpt,\n    "mainImage" : mainImage.asset->url\n  }\n': LIMITED_NEWS_QUERY_RESULT;
+    '*[_type == "player" && _id == $id][0] {\n  _id,\n  firstName,\n  lastName,\n  email,\n  jerseyName,\n  jerseyNumber,\n  gender,\n  "photo": photo.asset->url,\n  positions,\n  socialLinks,\n}': PLAYER_QUERY_RESULT;
+    '*[_type == "rosterEntry"\n  && team._ref == $team\n  && ($competition == null || competition._ref == $competition)\n] | order(jerseyNumber asc) {\n  _id,\n  isCaptain,\n  jerseyName,\n  jerseyNumber,\n  positions,\n  "player": player-> {\n    _id,\n    firstName,\n    lastName,\n    gender,\n    email,\n    "photo": photo.asset->url,\n  }\n}': ROSTER_ENTRIES_QUERY_RESULT;
+    '*[_type == "staff"\n  && team._ref == $team\n] | order(firstName asc) {\n  _id,\n  firstName,\n  lastName,\n  email,\n  role,\n  gender,\n  "photo": photo.asset->url,\n  socialLinks,\n  "team": team-> {\n    _id,\n    name,\n    slug,\n    abbreviation,\n    "logo": logo.asset->url,\n  }\n}': STAFFS_QUERY_RESULT;
+    '*[_type == "team" && isActive == true && slug.current == $slug][0] {\n  _id,\n  name,\n  slug,\n  abbreviation,\n  yearFounded,\n  foundedYear,\n  primaryColor,\n  secondaryColor,\n  country,\n  state,\n  headCoach,\n  asstHeadCoach,\n  email,\n  phone,\n  url,\n  isActive,\n  "logo": logo.asset->url,\n  "bannerImage": bannerImage.asset->url,\n  players[] {\n    firstName,\n    lastName,\n    email,\n    jerseyName,\n    jerseyNumber,\n    gender,\n    instagram,\n    positions,\n    isCaptain,\n    "photo": photo.asset->url,\n  },\n  socialLinks {\n    instagram,\n    youtube,\n    tiktok,\n    twitter,\n  },\n}': TEAM_QUERY_RESULT;
+    '*[_type == "team" && isActive == true] | order(name asc) {\n  _id,\n  name,\n  slug,\n  abbreviation,\n  primaryColor,\n  secondaryColor,\n  country,\n  "logo": logo.asset->url\n}': TEAMS_QUERY_RESULT;
   }
 }

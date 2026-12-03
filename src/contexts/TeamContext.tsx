@@ -1,11 +1,11 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { TEAMS_QUERYResult } from "sanity.types";
+import type { TEAMS_QUERY_RESULT } from "sanity.types";
 import useFetchTeams from "@/queries/teams/useFetchTeams";
 
 type TeamsContextType = {
-  teams: TEAMS_QUERYResult | undefined;
+  teams: TEAMS_QUERY_RESULT | undefined;
   isPending: boolean;
   isError: boolean;
   error: Error | undefined;

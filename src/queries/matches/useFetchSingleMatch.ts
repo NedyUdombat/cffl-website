@@ -1,7 +1,7 @@
 import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/lib/client";
-import type { MATCH_QUERYResult } from "../../../sanity.types";
+import type { MATCH_QUERY_RESULT } from "../../../sanity.types";
 
 const MATCH_QUERY = defineQuery(`*[_type == "match" && _id == $id][0] {
   _id,
@@ -33,8 +33,8 @@ const MATCH_QUERY = defineQuery(`*[_type == "match" && _id == $id][0] {
 }`);
 
 const useFetchSingleMatch = (id: string) => {
-  const { data, isPending, isError, error, refetch }: UseQueryResult<MATCH_QUERYResult, Error> =
-    useQuery<MATCH_QUERYResult, Error>({
+  const { data, isPending, isError, error, refetch }: UseQueryResult<MATCH_QUERY_RESULT, Error> =
+    useQuery<MATCH_QUERY_RESULT, Error>({
       queryKey: ["single-match", id],
       queryFn: () => client.fetch(MATCH_QUERY, { id }),
       refetchOnWindowFocus: false,

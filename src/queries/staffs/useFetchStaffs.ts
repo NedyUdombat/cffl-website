@@ -2,7 +2,7 @@
 
 import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { defineQuery } from "next-sanity";
-import type { STAFFS_QUERYResult } from "sanity.types";
+import type { STAFFS_QUERY_RESULT } from "sanity.types";
 import { client } from "@/sanity/lib/client";
 
 const STAFFS_QUERY = defineQuery(`*[_type == "staff"
@@ -31,8 +31,8 @@ interface FetchStaffsParams {
 }
 
 const useFetchStaffs = ({ team, enabled = true }: FetchStaffsParams) => {
-  const { data, isPending, isError, error }: UseQueryResult<STAFFS_QUERYResult, Error> = useQuery<
-    STAFFS_QUERYResult,
+  const { data, isPending, isError, error }: UseQueryResult<STAFFS_QUERY_RESULT, Error> = useQuery<
+    STAFFS_QUERY_RESULT,
     Error
   >({
     queryKey: ["staffs", team],

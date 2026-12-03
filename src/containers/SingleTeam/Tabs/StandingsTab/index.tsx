@@ -1,6 +1,6 @@
 "use client";
 
-import type { MATCHES_QUERYResult } from "sanity.types";
+import type { MATCHES_QUERY_RESULT } from "sanity.types";
 import { useCompetition } from "@/contexts/CompetitionContext";
 import FullStandingsTable from "./FullStandingsTable";
 
@@ -9,7 +9,7 @@ const StandingsTab = ({
   matchResults,
 }: {
   teamId: string;
-  matchResults: MATCHES_QUERYResult;
+  matchResults: MATCHES_QUERY_RESULT;
 }) => {
   const { selectedCompetition } = useCompetition();
 

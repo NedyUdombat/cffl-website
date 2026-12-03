@@ -2,7 +2,7 @@
 
 import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { defineQuery } from "next-sanity";
-import type { ROSTER_ENTRIES_QUERYResult } from "sanity.types";
+import type { ROSTER_ENTRIES_QUERY_RESULT } from "sanity.types";
 import { client } from "@/sanity/lib/client";
 
 const ROSTER_ENTRIES_QUERY = defineQuery(`*[_type == "rosterEntry"
@@ -31,8 +31,8 @@ interface FetchRosterEntriesParams {
 }
 
 const useFetchRosterEntries = ({ team, competition, enabled = true }: FetchRosterEntriesParams) => {
-  const { data, isPending, isError, error }: UseQueryResult<ROSTER_ENTRIES_QUERYResult, Error> =
-    useQuery<ROSTER_ENTRIES_QUERYResult, Error>({
+  const { data, isPending, isError, error }: UseQueryResult<ROSTER_ENTRIES_QUERY_RESULT, Error> =
+    useQuery<ROSTER_ENTRIES_QUERY_RESULT, Error>({
       queryKey: ["roster-entries", team, competition],
       queryFn: () =>
         client.fetch(ROSTER_ENTRIES_QUERY, {

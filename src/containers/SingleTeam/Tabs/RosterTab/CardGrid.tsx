@@ -1,8 +1,8 @@
-import type { ROSTER_ENTRIES_QUERYResult } from "sanity.types";
+import type { ROSTER_ENTRIES_QUERY_RESULT } from "sanity.types";
 import EmptyState from "@/components/EmptyState";
 import { ProfileCard } from "@/components/ProfileCard";
 
-export function CardGrid({ entries }: { entries: ROSTER_ENTRIES_QUERYResult }) {
+export function CardGrid({ entries }: { entries: ROSTER_ENTRIES_QUERY_RESULT }) {
   if (!entries.length) return <EmptyState title="No players found" />;
 
   return (

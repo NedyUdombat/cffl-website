@@ -4,7 +4,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import type { MATCHES_QUERYResult } from "sanity.types";
+import type { MATCHES_QUERY_RESULT } from "sanity.types";
 import { MatchReplayCard } from "@/components/MatchReplayCard";
 import useFetchMatches from "@/queries/matches/useFetchMatches";
 
@@ -91,7 +91,7 @@ const GameReplays = () => {
         <>
           <div className="overflow-hidden w-full" ref={emblaRef}>
             <div className="flex -ml-5">
-              {matches?.map((match: MATCHES_QUERYResult[0]) => (
+              {matches?.map((match: MATCHES_QUERY_RESULT[0]) => (
                 <MatchReplayCard
                   key={match._id}
                   match={match}

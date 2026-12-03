@@ -1,7 +1,7 @@
 import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/lib/client";
-import type { COMPETITION_QUERYResult } from "../../../sanity.types";
+import type { COMPETITION_QUERY_RESULT } from "../../../sanity.types";
 
 const COMPETITION_QUERY = defineQuery(`*[_type == "competition" && slug.current == $slug][0] {
   _id,
@@ -25,7 +25,7 @@ const useFetchSingleCompetition = ({ slug, id }: { slug: string; id: string }) =
     isError,
     error,
     refetch,
-  }: UseQueryResult<COMPETITION_QUERYResult, Error> = useQuery<COMPETITION_QUERYResult, Error>({
+  }: UseQueryResult<COMPETITION_QUERY_RESULT, Error> = useQuery<COMPETITION_QUERY_RESULT, Error>({
     queryKey: ["single-competition", slug],
     queryFn: () => client.fetch(COMPETITION_QUERY, { slug, id }),
     refetchOnWindowFocus: false,
