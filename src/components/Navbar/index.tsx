@@ -35,14 +35,14 @@ export default function Navbar({ linkTextColor }: NavbarProps) {
           </div>
 
           <div className="flex justify-center items-center flex-1">
-            <Link href="/" aria-label="Go to homepage">
+            <Link href="/" aria-label="Go to homepage" className="shrink-0">
               <Image
                 src="/logo1.png"
                 alt="CFFL Logo"
                 width={85}
                 height={94}
                 priority
-                className="h-15 w-auto sm:h-17.5 md:h-21.25 lg:h-23.5 transition-all duration-300 ease-in-out"
+                className="object-contain h-15 w-auto sm:h-17.5 md:h-21.25 lg:h-23.5 transition-all duration-300 ease-in-out"
               />
             </Link>
           </div>
