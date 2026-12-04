@@ -6,7 +6,7 @@ import competition from "./competition";
 import gameResult from "./gameResult";
 import match from "./match";
 import media from "./media";
-import newsType from "./newsType";
+import { newsType } from "./newsType";
 import player from "./player";
 import playerMatchStats from "./playerMatchStats";
 import { postType } from "./postType";

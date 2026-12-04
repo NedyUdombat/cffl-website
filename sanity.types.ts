@@ -365,6 +365,13 @@ export type Upcoming = {
   }>;
 };
 
+export type AuthorReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "author";
+};
+
 export type News = {
   _id: string;
   _type: "news";
@@ -381,6 +388,7 @@ export type News = {
     _type: "image";
   };
   publishedAt?: string;
+  author?: AuthorReference;
   excerpt?: string;
   content?: Array<{
     children?: Array<{
@@ -400,13 +408,11 @@ export type News = {
     _type: "block";
     _key: string;
   }>;
-};
-
-export type AuthorReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "author";
+  references?: Array<{
+    title?: string;
+    url?: string;
+    _key: string;
+  }>;
 };
 
 export type CategoryReference = {
@@ -480,6 +486,7 @@ export type Author = {
   _rev: string;
   name?: string;
   slug?: Slug;
+  role?: string;
   image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -674,8 +681,8 @@ export type AllSanitySchemaTypes =
   | GameResult
   | Replay
   | Upcoming
-  | News
   | AuthorReference
+  | News
   | CategoryReference
   | Post
   | BlockContent
